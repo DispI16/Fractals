@@ -29,9 +29,18 @@ set(IMPLOT_SOURCES
     "${IMPLOT_DIR}/implot_items.cpp"
 )
 
-set(GIFH_DIR "${CMAKE_CURRENT_SOURCE_DIR}/lib/gif-h")
+set(GIFH_DIR "${CMAKE_CURRENT_SOURCE_DIR}/lib/gifh")
 
-add_executable(fractals src/main.cpp src/shader.cpp src/palette.cpp ${IMGUI_SOURCES} ${IMPLOT_SOURCES})
+add_executable(
+    fractals 
+    src/main.cpp 
+    src/shader.cpp 
+    src/palette.cpp
+    src/animation.cpp 
+    ${IMGUI_SOURCES} 
+    ${IMPLOT_SOURCES}
+    ${GIFH_DIR}/gif.cpp
+)
 
 target_include_directories(
     fractals PRIVATE 
@@ -42,7 +51,8 @@ target_include_directories(
     ${GIFH_DIR}
 )
 
-target_link_libraries(fractals PRIVATE 
+target_link_libraries(
+    fractals PRIVATE 
     SDL3::SDL3 
     # SDL3_image::SDL3_image 
     OpenGL::GL 

@@ -1,5 +1,7 @@
 build/
 .vscode/
 screenshots/*
-b.sh
-run.sh
+b
+run
+compile_commands.json
+anim_script.py
